@@ -152,21 +152,41 @@ function nf(x,d){if(!isFinite(x))return "—";return (Math.round(x*Math.pow(10,d
 function drawFigure(cv,p){
  var c=cv.getContext("2d"),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
  var dark=!document.body.classList.contains("light");
- c.strokeStyle=dark?"#4fc3f7":"#0b79a8";c.fillStyle=c.strokeStyle;c.lineWidth=5;c.lineCap="round";
- var L=H*0.22,S=H*0.22,T=H*0.30;var px=W*0.45,py=H*0.50;
+ var red="#ef5350",org="#ff9800",far=dark?"#a03a3a":"#b45a5a",gnd="#777",jnt="#1b2340";
+ var L=H*0.22,S=H*0.22,T=H*0.30,px=W*0.45,py=H*0.50;
  function d(a){return a*Math.PI/180}
- function leg(th,kn,col){var kx=px+L*Math.sin(d(th)),ky=py+L*Math.cos(d(th));var sa=th-kn;var fx=kx+S*Math.sin(d(sa)),fy=ky+S*Math.cos(d(sa));
-  c.strokeStyle=col;c.beginPath();c.moveTo(px,py);c.lineTo(kx,ky);c.lineTo(fx,fy);c.lineTo(fx+H*0.06*Math.cos(d(sa)>0?0:0)+H*0.05,fy);c.stroke();
-  c.beginPath();c.arc(kx,ky,4,0,7);c.fill();return [kx,ky,fx,fy]}
- leg(p.fT,p.fK,dark?"#9fb0d0":"#6b7ba0");
- var n=leg(p.nT,p.nK,dark?"#4fc3f7":"#0b79a8");
- c.strokeStyle=dark?"#f5b942":"#b9770e";c.fillStyle=c.strokeStyle;
- var tx=px+T*Math.sin(d(p.lean)),ty=py-T*Math.cos(d(p.lean));c.beginPath();c.moveTo(px,py);c.lineTo(tx,ty);c.stroke();
- c.beginPath();c.arc(tx+H*0.04*Math.sin(d(p.lean)),ty-H*0.05*Math.cos(d(p.lean)),H*0.045,0,7);c.stroke();
- var ar=p.arm==null?-p.nT:p.arm;var sx=tx-6*Math.sin(d(p.lean))*0,sy=ty+H*0.03;var ex=sx+H*0.16*Math.sin(d(ar)),ey=sy+H*0.16*Math.cos(d(ar));
- c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.lineTo(ex+H*0.1*Math.sin(d(ar+60)),ey+H*0.1*Math.cos(d(ar+60)));c.stroke();
- c.strokeStyle="#666";c.lineWidth=2;c.beginPath();c.moveTo(10,py+L+S+4);c.lineTo(W-10,py+L+S+4);c.stroke();
- c.fillStyle=dark?"#9fb0d0":"#51607f";c.font="12px sans-serif";c.fillText("→ اتجاه الحركة",W-110,16);
+ function joint(x,y){c.fillStyle=jnt;c.beginPath();c.arc(x,y,3,0,7);c.fill()}
+ function foot(x,y,ang,col){var ex=x+H*0.058*Math.cos(d(ang)),ey=y+H*0.012*Math.sin(d(ang));c.strokeStyle=col;c.lineWidth=5;c.lineCap="round";c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);c.stroke()}
+ function leg(th,kn,col){
+  var kx=px+L*Math.sin(d(th)),ky=py+L*Math.cos(d(th)),sa=th-kn;
+  var fx=kx+S*Math.sin(d(sa)),fy=ky+S*Math.cos(d(sa));
+  c.strokeStyle=col;c.lineWidth=7;c.lineCap="round";
+  c.beginPath();c.moveTo(px,py);c.lineTo(kx,ky);c.lineTo(fx,fy);c.stroke();
+  joint(kx,ky);foot(fx,fy,sa,col);
+  return [kx,ky,fx,fy];
+ }
+ leg(p.fT,p.fK,far);
+ var n=leg(p.nT,p.nK,red);
+ var tx=px+T*Math.sin(d(p.lean)),ty=py-T*Math.cos(d(p.lean));
+ var ca=Math.cos(d(p.lean)),sa2=Math.sin(d(p.lean)),hw=H*0.032,sw=H*0.052;
+ c.fillStyle=red;c.beginPath();
+ c.moveTo(px+ca*hw,py-sa2*hw);
+ c.lineTo(tx+ca*sw,ty-sa2*sw);
+ c.lineTo(tx-ca*sw,ty+sa2*sw);
+ c.lineTo(px-ca*hw,py+sa2*hw);
+ c.closePath();c.fill();
+ joint(px,py);
+ var hcx=tx+H*0.075*Math.sin(d(p.lean)),hcy=ty-H*0.075*Math.cos(d(p.lean));
+ c.strokeStyle=red;c.lineWidth=6;c.beginPath();c.moveTo(tx,ty);c.lineTo(hcx,hcy);c.stroke();
+ c.fillStyle=red;c.beginPath();c.arc(hcx,hcy,H*0.052,0,7);c.fill();
+ var ar=p.arm==null?-p.nT:p.arm;
+ var sx=tx,sy=ty+H*0.02;
+ var ex=sx+H*0.15*Math.sin(d(ar)),ey=sy+H*0.15*Math.cos(d(ar));
+ c.strokeStyle=org;c.lineWidth=6;c.lineCap="round";c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.lineTo(ex+H*0.1*Math.sin(d(ar+55)),ey+H*0.1*Math.cos(d(ar+55)));c.stroke();
+ joint(sx,sy);
+ c.fillStyle="rgba(0,0,0,.26)";c.beginPath();c.ellipse(n[2],py+L+S+3,H*0.1,H*0.02,0,0,7);c.fill();
+ c.strokeStyle=gnd;c.lineWidth=3;c.beginPath();c.moveTo(10,py+L+S+5);c.lineTo(W-10,py+L+S+5);c.stroke();
+ c.fillStyle=dark?"#9fb0d0":"#51607f";c.font="12px sans-serif";c.textAlign="right";c.fillText("اتجاه الحركة ←",W-12,20);
 }
 var PHASES={
  run:[["الملامسة الأولى","Initial contact",{lean:8,nT:25,nK:20,fT:-25,fK:70},"القدم تلامس الأرض أمام مركز الثقل تقريبا؛ بداية امتصاص الطاقة."],
