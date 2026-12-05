@@ -67,7 +67,7 @@ ul{padding-right:22px;margin:8px 0}
 .anim{margin:12px 0}
 .animfig{width:100%;max-width:300px;height:auto;background:var(--chip);border:1px solid var(--bd);border-radius:14px;display:block}
 .animrow{display:flex;gap:10px;align-items:center;margin-top:8px}
-.animtxt{font-size:16px;color:var(--tx);opacity:.75}
+.animtxt{font-size:18px;color:var(--tx)}
 .suben{display:block;font-size:14px;color:var(--tx);opacity:.6;margin:0 0 4px}
 #intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:22px;overflow:auto}
 #intro .ib{max-width:520px;margin:0 auto;width:100%}
@@ -82,6 +82,12 @@ ul{padding-right:22px;margin:8px 0}
 ul.ipl{margin:6px 0;padding:0 18px 0 0}ul.ipl li{font-size:16px;margin:4px 0}
 
 .counter{font-size:20px;font-weight:600;margin-top:6px}
+
+span.n18{font-size:18px!important;line-height:1.45;font-weight:inherit}
+
+#tinfo{font-size:18px}
+
+select{font-size:18px;min-height:44px}
 </style></head><body>
 <header>
 <button class="hbtn" id="bback" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -476,7 +482,31 @@ var SICO={
 };
 var APP_INTRO={t:"Biomechanics Pro",sub:"علم الميكانيكا الحيوية لكل حركة في جسم اللاعب، وكيف يتحرك.",pts:["مشروح بطريقة بسيطة وتفاعلية، وبأسلوب مفهوم","الرسومات والتفاعل يوضحان لك كل وضعية","دروس واختبارات وتمارين بصور متحركة تشرح كل وضعية"],btn:"ابدأ"};
 
-function fixBidi(root){
+function numSize(root){
+ var g=/[٠-٩]+(?:[٫][٠-٩]+)?/g;
+ var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var pn=n.parentNode;
+  if(!pn||pn.nodeType!==1)return;
+  if(/^(SELECT|OPTION|INPUT|TEXTAREA|SCRIPT|STYLE)$/.test(pn.tagName||""))return;
+  if(pn.classList&&pn.classList.contains("n18"))return;
+  var v=n.nodeValue||"";g.lastIndex=0;if(!g.test(v))return;
+  if(parseFloat(getComputedStyle(pn).fontSize)>=18)return;
+  var frag=document.createDocumentFragment(),last=0,m;g.lastIndex=0;
+  while((m=g.exec(v))){
+   if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));
+   var sp=document.createElement("span");sp.className="n18";sp.textContent=m[0];frag.appendChild(sp);
+   last=m.index+m[0].length;
+  }
+  if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));
+  pn.replaceChild(frag,n);
+ });
+}
+
+function numSizeAndFix(root){
+ numSize(root);
+ setTimeout(function(){try{numSize(root)}catch(e){}},180);
  var g=/([٠-٩]+(?:[-\/\.][٠-٩]+)+)/g;
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[];
  while(walker.nextNode())nodes.push(walker.currentNode);
@@ -504,7 +534,7 @@ function prog(){return ST.get("prog",{done:{},quiz:{}})}
 function route(){if(window._anims){window._anims.forEach(function(cv){cancelAnimationFrame(cv._raf)});window._anims=[]}var h=location.hash.replace(/^#\/?/,"")||"";var p=h.split("/");var k=p[0],id=p[1];
  [].forEach.call(document.querySelectorAll("nav a"),function(a){a.classList.toggle("on",a.dataset.k===k)});window.scrollTo(0,0);
  try{(PAGES[k]||PAGES[""])(id,APP)}catch(e){APP.innerHTML='<div class="warn">خطأ: '+esc(e.message)+'</div>'}
-try{fixBidi(APP)}catch(e){}}
+try{numSizeAndFix(APP)}catch(e){}}
 function lerpPose(a,b,f){var o={m:a.m},k;for(k in a){if(k==="m")continue;var va=a[k],vb=(b[k]==null?va:b[k]);if(typeof va==="number"&&typeof vb==="number")o[k]=va+(vb-va)*f;else o[k]=f<0.5?va:vb}for(k in b){if(!(k in a)&&k!=="m")o[k]=b[k]}return o}
 function startAnims(r){window._anims=window._anims||[];[].forEach.call(r.querySelectorAll(".animfig"),function(cv){
  var e=EXERCISES.filter(function(x){return x[0]===cv.dataset.e})[0];if(!e)return;
