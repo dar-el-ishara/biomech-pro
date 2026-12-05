@@ -207,7 +207,7 @@ function nf(x,d){if(!isFinite(x))return "—";return (Math.round(x*Math.pow(10,d
 // ===== رسم هيكل عظمي توضيحي (تخطيطي وليس قياسيا) =====
 // p: lean (ميل الجذع°), nT (زاوية فخذ القريب عن الرأسي، موجبة للأمام), nK (ثني ركبة القريب), fT, fK (البعيد), arm
 function drawFigure(cv,p){
- var c=cv.getContext("2d"),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ if(!cv||!cv.getContext)return; var c=cv.getContext("2d"); if(!c)return; var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
  var dark=document.body.classList.contains("dark");
  var red="#ef5350",org="#ff9800",far=dark?"#a03a3a":"#b45a5a",gnd="#777",jnt="#1b2340";
  var L=H*0.22,S=H*0.22,T=H*0.30,px=W*0.45,py=H*0.50;
@@ -309,7 +309,7 @@ function renderVideoLab(root){
  '<div class="card"><b>مقارنة إطارين</b><div class="row"><button class="s" id="capA">احفظ الإطار الحالي كـ A</button><button class="s" id="capB">احفظ الإطار الحالي كـ B</button></div><div class="row"><img id="imgA" style="width:48%;border-radius:8px"><img id="imgB" style="width:48%;border-radius:8px"></div><div id="cmp" class="mut"></div></div>'+
  '<div class="card"><b>الملاحظات</b><textarea id="nt" rows="2" placeholder="اكتب ملاحظتك على هذا الإطار"></textarea><button class="s" id="addn">أضف ملاحظة</button><div id="nl"></div></div>'+
  '<div class="card"><b>الجلسة والتقرير</b><div class="row"><button class="b" id="save">حفظ الجلسة</button><button class="s" id="rep">إنشاء التقرير</button><button class="s" id="png">تصدير الإطار PNG</button></div><div id="sl"></div><textarea id="rt" rows="8" style="display:none"></textarea><div id="rbtn" style="display:none"><button class="s" id="cp">نسخ</button><button class="s" id="sv">حفظ كملف</button></div></div>';
- var v=$("#vid"),ov=$("#ov"),ctx=ov.getContext("2d");
+ var v=$("#vid"),ov=$("#ov"),ctx=ov&&ov.getContext?ov.getContext("2d"):null;
  var toolsDef=[["none","بدون"],["line","خط/مسافة"],["angle","زاوية (٣ نقاط)"],["joint","علامة مفصل"],["cal","معايرة المقياس"],["text","نص"]];
  var tw=$("#tools");toolsDef.forEach(function(t){var b=document.createElement("button");b.className="s"+(VL.tool===t[0]?" on":"");b.textContent=t[1];b.onclick=function(){VL.tool=t[0];VL.pts=[];[].forEach.call(tw.children,function(x){x.classList.remove("on")});b.classList.add("on");$("#thelp").textContent={none:"اختر أداة.",line:"اضغط نقطتين لقياس المسافة (بالبكسل، وبالمتر بعد المعايرة).",angle:"اضغط ثلاث نقاط: الأولى، ثم رأس الزاوية، ثم الثالثة.",joint:"اضغط موضع المفصل.",cal:"اضغط طرفي جسم معروف الطول في نفس مستوى الحركة، ثم أدخل طوله.",text:"اضغط موضع النص."}[t[0]]};tw.appendChild(b)});
  function key(){return frameOf()}
@@ -343,7 +343,7 @@ function renderVideoLab(root){
  $("#ma").onclick=function(){VL.marks.a=v.currentTime;draw()};$("#mb").onclick=function(){VL.marks.b=v.currentTime;draw()};
  $("#clr").onclick=function(){delete VL.ann[key()];draw()};
  $("#vf").onchange=function(){var f=this.files[0];if(!f)return;VL.file=f.name;VL.blob=f;v.src=URL.createObjectURL(f);v.load();VL.ann={};VL.notes=[];VL.marks={a:null,b:null};VL.cal=null;VL.pts=[];renderNotes()};
- function snap(){var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;var x=c.getContext("2d");x.drawImage(v,0,0);x.drawImage(ov,0,0);return c}
+ function snap(){if(!v||!v.videoWidth)return null;var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;var x=c.getContext("2d");if(!x)return null;x.drawImage(v,0,0);if(ov)x.drawImage(ov,0,0);return c}
  function cap(w){if(!v.videoWidth)return;var c=snap();var url=c.toDataURL("image/jpeg",0.85);VL.cap[w]={url:url,frame:key(),t:v.currentTime,ang:(VL.ann[key()]||[]).filter(function(a){return a.type==="angle"}).map(function(a){return a.val})};$("#img"+w).src=url;var A=VL.cap.A,B=VL.cap.B;if(A&&B){var s="الزمن بين A و B: "+nf(Math.abs(B.t-A.t),3)+" ث";A.ang.forEach(function(x,i){if(B.ang[i]!=null)s+="<br>زاوية "+(i+1)+": A="+nf(x,1)+"° ، B="+nf(B.ang[i],1)+"° ، الفرق="+nf(B.ang[i]-x,1)+"°"});$("#cmp").innerHTML=s}}
  $("#capA").onclick=function(){cap("A")};$("#capB").onclick=function(){cap("B")};
  function renderNotes(){$("#nl").innerHTML=VL.notes.map(function(n,i){return "<div class='card'>إطار "+n.f+" ("+nf(n.t,2)+" ث): "+esc(n.x)+" <button class='s' data-i='"+i+"'>حذف</button></div>"}).join("");[].forEach.call($("#nl").querySelectorAll("button"),function(b){b.onclick=function(){VL.notes.splice(+b.dataset.i,1);renderNotes()}})}
@@ -380,12 +380,12 @@ function renderMeasure(root){
 }
 function stickLab(root,key,title,lessonId,extra){
  var ph=PHASES[key];root.innerHTML='<h2>'+title+'</h2><div class="warn">رسم تخطيطي توضيحي لمراحل الحركة (ليس قياسا لحركة حقيقية). الهدف: فهم التسلسل.</div><div class="card"><canvas id="fig" width="360" height="260" style="width:100%;background:var(--card2);border-radius:10px"></canvas><div class="row" id="pb"></div><div id="pd"></div></div>'+(extra||"")+'<a class="b" href="#/lesson/'+lessonId+'">افتح الدرس المرتبط</a>';
- var i=0;function show(){drawFigure($("#fig"),ph[i][2]);$("#pd").innerHTML='<h3>'+arNum(i+1)+' من '+arNum(ph.length)+': '+ph[i][0]+' <span class="ltr mut">'+ph[i][1]+'</span></h3><p>'+ph[i][3]+'</p>';[].forEach.call($("#pb").children,function(b,j){b.classList.toggle("on",j===i)})}
+ var i=0;function show(){var _f=$("#fig"),_pd=$("#pd");if(!_f||!_pd)return;drawFigure(_f,ph[i][2]);_pd.innerHTML='<h3>'+arNum(i+1)+' من '+arNum(ph.length)+': '+ph[i][0]+' <span class="ltr mut">'+ph[i][1]+'</span></h3><p>'+ph[i][3]+'</p>';var _pb=$("#pb");if(_pb)[].forEach.call(_pb.children,function(b,j){b.classList.toggle("on",j===i)})}
  ph.forEach(function(p,j){var b=document.createElement("button");b.className="s";b.textContent=arNum(j+1);b.onclick=function(){i=j;show()};$("#pb").appendChild(b)});
- var pb=document.createElement("button");pb.className="s";pb.textContent="تشغيل متتابع";pb.onclick=function(){var n=0;var t=setInterval(function(){i=n%ph.length;show();n++;if(n>ph.length*2)clearInterval(t)},700)};$("#pb").appendChild(pb);show()
+ var pb=document.createElement("button");pb.className="s";pb.textContent="تشغيل متتابع";pb.onclick=function(){var n=0;var t=setInterval(function(){if(!$("#pd")||!$("#fig")){clearInterval(t);return}i=n%ph.length;show();n++;if(n>ph.length*2)clearInterval(t)},700)};$("#pb").appendChild(pb);show()
 }
 function drawStep(cv,p,num){
- var c=cv.getContext("2d"),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ if(!cv||!cv.getContext)return; var c=cv.getContext("2d"); if(!c)return; var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
  var red="#ef5350",org="#ff9800",body="#e14b4b",gnd="#777",jnt="#1b2340",footc="#ff9800";
  function d(a){return a*Math.PI/180}
  function pt(x,y,ang,len){return [x+len*Math.sin(d(ang)),y+len*Math.cos(d(ang))]}
@@ -539,7 +539,7 @@ function startAnims(r){window._anims=window._anims||[];[].forEach.call(r.querySe
  if(poses.length<2){drawStep(cv,poses[0],null);return}
  var txt=r.querySelector('.animtxt[data-e="'+e[0]+'"]'),btn=r.querySelector('.animp[data-e="'+e[0]+'"]');
  var SEG=1300,elapsed=0,last=performance.now(),playing=true;
- function frame(now){if(!playing){last=now;return}
+ function frame(now){if(!cv||!cv.isConnected){return}if(!playing){last=now;return}
   elapsed=Math.max(0,elapsed+now-last);last=now;
   var t=(elapsed/SEG)%poses.length;var i=Math.floor(t),f=t-i;f=f*f*(3-2*f);
   drawStep(cv,lerpPose(poses[i],poses[(i+1)%poses.length],f),null);
@@ -604,7 +604,7 @@ function norm(s){return String(s).toLowerCase().replace(/[ًٌٍَُِّْ]/g,""
 var STOP=["ما","هو","هي","كيف","ماذا","في","من","علي","على","عن","هل","اشرح","لي","ال","و"];
 function answer(q){if(!q)return "";var toks=norm(q).split(/[\s؟?،,.]+/).filter(function(t){return t.length>1&&STOP.indexOf(t)<0});if(!toks.length)return '<div class="warn">اكتب كلمة مفتاحية.</div>';
  var items=[];function sc(text){var n=norm(text),s=0;toks.forEach(function(t){if(n.indexOf(t)>=0)s++});return s}
- LESSONS.forEach(function(l){var s=sc(l.t+" "+l.en+" "+l.sum+" "+l.pts.join(" "))*2;if(s)items.push([s,'درس: <a href="#/lesson/'+l.id+'">'+l.t+'</a><br>'+esc(l.sum)])});
+ LESSONS.forEach(function(l){var s=sc(l.t+" "+(l.en||"")+" "+(l.sum||"")+" "+(l.pts||[]).join(" "))*2;if(s)items.push([s,'درس: <a href="#/lesson/'+l.id+'">'+l.t+'</a><br>'+esc(l.sum)])});
  GLOSS.forEach(function(g){var s=sc(g[0]+" "+g[1])*3;if(s)items.push([s,'مصطلح: <b>'+esc(g[1])+'</b> <span class="ltr">('+g[0]+')</span> النطق: '+g[2]])});
  MUSCLES.forEach(function(m){var s=sc(m[1]+" "+m[2]+" "+m[7]+" "+m[8]+" "+m[9])*2;if(s)items.push([s,'عضلة: <a href="#/muscle/'+m[0]+'">'+m[1]+'</a> ← '+esc(m[7])])});
  JOINTS.forEach(function(j){var s=sc(j[1]+" "+j[2]+" "+j[5]+" "+j[8])*2;if(s)items.push([s,'مفصل: <a href="#/joint/'+j[0]+'">'+j[1]+'</a> ← '+esc(j[5])])});
