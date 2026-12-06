@@ -86,6 +86,12 @@ span.n18{font-size:18px!important;line-height:1.45;font-weight:inherit}
 #tinfo{font-size:18px}
 
 select{font-size:18px;min-height:44px}
+
+.card.simp{border-right:4px solid var(--red)}
+.card.simp p{margin:6px 0}
+.card.mind{padding:10px 8px}
+.mindsvg{display:block;width:100%;height:auto}
+.mindcap{font-size:15px;color:var(--tx);opacity:.7;margin:8px 2px 0;line-height:1.6}
 </style></head><body>
 <header>
 <button class="hbtn" id="bback" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -452,6 +458,7 @@ function drawStep(cv,p,num){
  c.strokeStyle=gnd;c.lineWidth=3;c.beginPath();c.moveTo(8,gy+3);c.lineTo(W-8,gy+3);c.stroke();
  if(num){c.fillStyle=red;c.beginPath();c.arc(17,17,12,0,7);c.fill();c.fillStyle="#fff";c.font="bold 14px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(String(num).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]}),17,18)}
 }
+</script><script>var SIMP={"l1":["حين يتحرك اللاعب فلا شيء يحدث بالصدفة: كل خطوة وكل قفزة وكل ركلة تبدأ من انقباض عضلة وتنتهي في الأرض أو في الكرة.","الميكانيكا الحيوية هي أن نفهم هذه الحكاية بالعلم بدل التخمين: ماذا فعل الجسم؟ وبأي قوة؟ وبأي سرعة؟","عين المدرب ترى النتيجة، لكنها لا ترى السبب دائمًا؛ ولهذا نبدأ بالوصف الدقيق ثم القياس ثم التفسير الحذر.","هذا الدرس هو البوابة: يعلمك كيف تنظر إلى الحركة، وما بعده يفصّل كل جزء على حدة."],"l2":["نفس الجسم يمكن أن ننظر إليه بثلاث طرق مختلفة، وكل طريقة تجيب على سؤال آخر.","الطريقة الأولى: أين يوجد كل جزء؟ وهي خريطة أماكن. والثانية: ماذا يفعل هذا الجزء؟ وهي خريطة وظائف.","والثالثة: كيف يعمل فعلًا داخل حركة معينة مثل الركل أو الجري؟ وهذه هي التي يحتاجها المدرب كل يوم.","الطرق الثلاث ليست بدائل بل طبقات فوق بعضها: تحتاج خريطة الأماكن أولًا، ثم الوظائف، ثم الحركة الحقيقية."],"l3":["لتوصف حركة بدقة تحتاج لغة مشتركة، كما تحتاج خريطة لتعرف الاتجاهات.","نتخيل ثلاث شرائح تقسم الجسم: واحدة تفصله يمينًا ويسارًا، وواحدة أمامًا وخلفًا، وواحدة علويًا وسفليًا.","وحول كل شريحة يوجد محور تدور حوله الحركة، ومنه تأخذ الحركة شكلها.","حين تقول إن اللاعب لفّ جسمه فالوصف ناقص، وحين تحدد المستوى والمحور يصبح الكلام دقيقًا وقابلًا للقياس.","ومعظم مهارات كرة القدم خليط من أكثر من مستوى في الوقت نفسه."],"l4":["كل حركة في الجسم لها اسم محدد، والمفصل هو المكان الذي تحدث فيه.","ثني وبسط، تبعيد وتقريب، دوران: هذه الكلمات ليست تفاصيل أكاديمية، بها تصف للاعب بالضبط ما تريده.","المفصل يشبه الباب: له اتجاهات يفتح فيها، ولا يفتح في اتجاه لم يُخلق له.","ومن يتقن هذه الأسماء يستطيع أن يصف أي حركة يراها بجملة واحدة لا لبس فيها."],"l5":["لا توجد حركة تقوم بها عضلة واحدة بمفردها، بل في كل حركة فريق كامل يعمل معًا.","عضلة تبدأ الحركة، وأخرى تعارضها لتضبطها، وأخرى تساعد، ومجموعة تثبّت الجسم حتى لا يهتز.","العضلة تشد وترًا، والوتر يشد عظمة، والعظمة تدور حول مفصل، فتنتج الحركة التي تراها.","ومن يفهم هذا الفريق يقرأ أي حركة ويفككها إلى أدوار، ومن ينسب الحركة لعضلة واحدة يخطئ في التدريب وفي التفسير."],"l6":["العضلة لا تحرك المفصل مباشرة، بل تسحب وترًا يدير عظمة حول محور، مثل يد تفتح بابًا قريبًا من المفصلات أو بعيدًا عنها.","القوة نفسها تعطي نتيجة مختلفة تمامًا حسب بُعد نقطة الشد عن المحور.","لهذا تكون قوتك أكبر في زاوية من الحركة وأضعف في زاوية أخرى، ولهذا يتغير التمرين كله إذا حرّكت المقاومة قليلًا.","العزم هو هذا الأثر الدوراني، والرافعة هي العظمة التي تنقله، وفهمهما يفسر كثيرًا من التمرين الصحيح."],"l7":["الاتزان ليس موهبة غامضة، بل هندسة بسيطة: أين يقع مركز ثقل جسمك بالنسبة لمساحة قدميك؟","إذا وقع هذا المركز داخل المساحة فأنت ثابت، وإذا خرج عنها تسقط؛ ولهذا تفتح قدميك لتصبح أكثر ثباتًا.","أثناء الحركة لا يبقى المركز ساكنًا، بل يتغير مع كل خطوة ويجب أن تلاحقه باستمرار.","ومن يفهم هذه العلاقة يبني وضعيات جاهزية أفضل، ويفهم لماذا يسقط لاعب ويثبت آخر في الموقف نفسه."],"l8":["أربع كلمات نستخدمها كل يوم في الملعب بمعانٍ مختلفة دون أن ندري.","المسافة: كم مشيت فعلًا؟ والإزاحة: كم ابتعدت عن نقطة البداية؟","والسرعة: كم قطعت في زمن معين؟ والتسارع: كيف تتغير سرعتك صعودًا أو هبوطًا؟","لاعب يجري حول الملعب ويعود إلى مكانه قطع مسافة كبيرة وإزاحته صفر، والخلط بينها يفسد أي رقم تقيسه."],"l9":["ثلاث جمل قصيرة تفسر كل حركة تراها في الملعب.","الأولى: الجسم الساكن يبقى ساكنًا والمتحرك يبقى متحركًا حتى تؤثر فيه قوة.","الثانية: القوة تغير السرعة، وكلما زادت القوة أو خفّ الجسم زاد التغيير.","الثالثة: حين تدفع شيئًا فإنه يدفعك بقدر ما دفعته، ولهذا ينطلق اللاعب ولهذا يكون الالتحام مؤلمًا للطرفين."],"l10":["لكل حركة ثمن ورصيد: الشغل هو ما تبذله من جهد لنقل طاقة، والطاقة هي الرصيد الذي يتحرك به الجسم.","والقدرة تسأل: بأي سرعة أنجزت هذا الشغل؟ والزخم يسأل: كم من الحركة يحمله الجسم وكم يصعب إيقافه؟","لهذا يتعب اللاعب وهو واقف يثبّت نفسه، ولهذا يكون اللاعب السريع الثقيل صعب الإيقاف.","أربع كلمات تشرح أشياء كثيرة تبدو غريبة في الملعب."],"l11":["الاحتكاك ليس عدوًا فقط: بدونه لا تستطيع أن تنطلق ولا أن تتوقف ولا أن تنعطف.","تحتاج قدرًا منه، وإذا قلّ صار الملعب زلقًا، وإذا زاد صار الجري أثقل.","وفي السرعات العالية يظهر خصم خفي هو الهواء: يدفع ضدك بقوة تكبر أسرع بكثير من سرعتك، ويشكل مسار الكرة.","لهذا تتغير الخطة في الملعب المبلل، ولهذا تنحني الكرة حين تدور، وفهم القوتين يجعل تفسيرك أدق."],"l12":["الجري ليس خطوة واحدة بل دورة تتكرر: تلامس القدم الأرض، ثم يمر الجسم فوقها، ثم تأرجح، ثم لحظة طيران.","هذه الدورة هي وحدتك في أي تحليل، ومنها تعرف زمن الملامسة وطول الخطوة وعدد الخطوات.","حين ترى لاعبًا بطيئًا لا تحكم من نظرة واحدة، بل انظر إلى دورة خطوته كاملة.","الفرق بين لاعبين قد يكون في جزء صغير من الثانية داخل هذه الدورة."],"l13":["ليس كل سريع يبدأ بسرعة، وليس كل من يبدأ سريعًا يستمر.","التسارع هو أن تنتقل من سكون إلى سرعة عالية في مسافة قصيرة، وفيه يميل الجسم للأمام ويعمل بأقصى ما يستطيع.","والسرعة القصوى مهارة أخرى، وفيها يكون الجسم أكثر انتصابًا ويقلّ فيها دفع الأرض.","في كرة القدم تُحسم معظم الكرات في أول أمتار قليلة، ولهذا يُدرَّب التسارع قبل السرعة القصوى."],"l14":["القفزة ليست طيرانًا فقط، بل ثلاث مراحل: انخفاض ثم دفع ثم هبوط.","أهم لحظة فيها ليست أعلاها، بل لحظة اللمس بالأرض حيث تمر القوة الكبيرة عبر المفاصل في جزء من الثانية.","لو مرّت هذه القوة على مفاصل شبه مستقيمة صار الحمل خطرًا، ولو امتصّها الجسم بثني متدرج صار الحمل قابلًا للتحمل.","ولهذا يتدرب الهبوط كما يتدرب القفز، ولهذا ارتفاع القفزة وحده لا يحكي كل الحكاية."],"l15":["كرة القدم لعبة تغيير اتجاه أكثر منها لعبة جري مستقيم.","لتغيير الاتجاه لا يكفي أن تجري في اتجاه آخر: يجب أولًا أن تكبح سرعتك الحالية، وهنا يحدث الحمل الأكبر.","بعد الكبح تأتي خطوة الزرع، ثم الانطلاق في الاتجاه الجديد.","وإذا كان التغيير ردًّا على خصم متحرك فأنت تحتاج فوق ذلك مهارة أخرى هي الرشاقة."],"l16":["الركل ليس ضربة من القدم فقط، بل سلسلة تنتقل فيها الحركة من الجذع إلى الفخذ إلى الساق إلى القدم ثم الكرة.","كل جزء يضيف سرعة للذي بعده، فيخرج ما يشبه حركة السوط.","مكان القدم الداعمة وزاوية الاقتراب يحددان مقدار هذه السرعة واتجاهها.","ولهذا ركلة تبدو قوية قد تكون ضعيفة الأثر، وأخرى هادئة المظهر تصل أبعد."],"l17":["لماذا يقفز اللاعب أعلى إذا نزل قليلًا أولًا؟ لأن العضلة حين تُشدّ بسرعة تحت حمل تخزن طاقة ثم تعيد إطلاقها في الانقباض التالي.","هذا مثل نابض يُضغط ثم يُفلت، وهي دورة تعمل في القفز والجري والرشاقة كلها.","ولها نوعان: بطيئة تمنح وقتًا أكثر، وسريعة تعطي قوة أكبر في زمن أقصر.","والصلابة هنا ليست تيبسًا، بل قدرة الطرف على ردّ الطاقة بسرعة كالنابض."],"l18":["معظم لحظات كرة القدم تحدث على قدم واحدة: عند الركل، وعند الاستلام، وعند الالتحام.","حين تقف على قدم واحدة تصغر مساحة الارتكاز كثيرًا، فيحتاج الجسم إلى تصحيحات سريعة بالمفصل والورك.","والجسم يتحسس موضعه من خلال إحساس عميق يخبره أين أعضاؤه دون أن ينظر.","هذا التحكم يمكن قياسه باختبار واضح وتدريبه بالتدرج، والاتزان الساكن وحده لا يكفي."],"l19":["العضلة لا تعمل ككتلة واحدة، بل كمجموعة من الوحدات الصغيرة.","كل وحدة تحتوي أليافًا تستدعيها الأعصاب حسب الحاجة: حركة دقيقة تستدعي وحدات قليلة، وقوة قصوى تستدعي الجميع.","والترتيب ثابت: من الصغير إلى الكبير، ولهذا فإن القوة مهارة عصبية قبل أن تكون حجمًا عضليًا.","ومن يدرّب القوة السريعة يعرف أن الأمر يتعلق بعدد الوحدات المستدعاة وسرعة استدعائها معًا."],"l20":["أي جسم يترك الأرض أو اليد أو القدم يصبح مقذوفًا: الكرة بعد الركلة، واللاعب أثناء قفزته.","المفتاح أن الحركة تنقسم إلى قسمين مستقلين: واحد أفقي بسرعة شبه ثابتة، وآخر رأسي يتباطأ صعودًا ويتسارع هبوطًا.","الجمع بينهما يعطيك مسارًا منحنيًا يشبه القوس، ومنه تعرف كم سيبقى الجسم في الهواء وأين سيهبط.","النموذج المثالي يفترض غياب الهواء والدوران، ولهذا ينحرف الواقع عنه قليلًا أو كثيرًا."],"l21":["الزخم هو كمية الحركة التي يحملها الجسم، والدفع هو ما تضيفه من قوة على مدى زمن.","لتبني سرعة كبيرة أمامك خياران: قوة أكبر أو زمن أطول، وأفضل النتائج من الاثنين معًا.","وعند التوقف أو الهبوط ينقلب الأمر: بتطويل زمن التوقف تقل القوة التي تصل إلى المفاصل.","ولهذا تثني ركبتيك عند الهبوط وتتراجع مع الكرة عند استلامها، فالقانون نفسه يخدم القفزة ويحمي المفصل."]};
 </script><script>var APP=$("#app");
 function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function z(n){return n===0?"صفر":arNum(n)}
@@ -548,13 +555,121 @@ function startAnims(r){window._anims=window._anims||[];[].forEach.call(r.querySe
  cv._raf=requestAnimationFrame(frame);
  if(btn)btn.onclick=function(){playing=!playing;btn.textContent=playing?"إيقاف مؤقت":"تشغيل";if(playing){last=performance.now();cv._raf=requestAnimationFrame(frame)}else cancelAnimationFrame(cv._raf)};
  window._anims.push(cv)})}
+var MIND_FONT='"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif';
+var _mindM=null;
+function mindM(){
+ if(_mindM)return _mindM;
+ var cv=document.createElement("canvas"),cx=cv.getContext("2d");
+ _mindM=function(str,fs,w){cx.font=(w||"400")+" "+fs+"px "+MIND_FONT;return cx.measureText(String(str)).width};
+ return _mindM;
+}
+function mindEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function mindClean(s){return String(s==null?"":s).replace(/[\u0660-\u06690-9]/g,"").replace(/[\u00ab\u00bb\u201c\u201d"]/g,"").replace(/\s+/g," ").replace(/^[\s\u060c.:\u061b\-\u2013\u2014\u2022]+/,"").replace(/[\s\u060c.:\u061b\-\u2013\u2014\u2022]+$/,"").trim()}
+function mindLines(str,maxW,fs,w,maxLines){
+ var m=mindM(),words=String(str||"").split(" ").filter(function(x){return x}),lines=[],cur="";
+ for(var i=0;i<words.length;i++){var test=cur?cur+" "+words[i]:words[i];if(!cur||m(test,fs,w)*1.09<=maxW)cur=test;else{lines.push(cur);cur=words[i]}}
+ if(cur)lines.push(cur);
+ if(!lines.length)lines=[""];
+ if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1]+"\u2026"}
+ return lines;
+}
+function mindSVG(rootTxt,branches){
+ var W=340,L=8,R=328,SP=336,IL=34,IR=314;
+ var cA="#1f2328",cB="#f6f1e7",cR="#c8102e",cC="#fffaf0",cL="#b9ae9a",cT="#1f2328";
+ var m=mindM(),o=[];
+ function txt(x,y,s,fs,w,fill){
+  return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+w+'" fill="'+fill+'">'+mindEsc(s)+'</text>';
+ }
+ var rFs=17,rPad=26,rTop=21,rLH=23,rBot=8;
+ var rl=mindLines(mindClean(rootTxt),R-L-rPad,rFs,"700",3);
+ var rh=rTop+(rl.length-1)*rLH+rBot;
+ o.push('<rect x="'+L+'" y="0" width="'+(R-L)+'" height="'+rh+'" rx="14" fill="'+cA+'"/>');
+ for(var i=0;i<rl.length;i++){var w=m(rl[i],rFs,"700");o.push(txt((L+R)/2, rTop+i*rLH, rl[i], rFs,"700",cB))}
+ var ty=rh+12,spineTop=ty;
+ o.push('<path d="M'+((L+R)/2)+' '+rh+' V'+ty+' H'+SP+'" fill="none" stroke="'+cL+'" stroke-width="2"/>');
+ var y=ty+14,last=ty;
+ branches.forEach(function(b){
+  var bFs=16,bPad=14,bTop=20,bLH=22,bBot=7;
+  var bl=mindLines(mindClean(b.t),R-L-bPad*2,bFs,"700",3),bh=bTop+(bl.length-1)*bLH+bBot,cy=y+bh/2;
+  o.push('<rect x="'+L+'" y="'+y+'" width="'+(R-L)+'" height="'+bh+'" rx="10" fill="'+cC+'" stroke="'+cR+'" stroke-width="1.4"/>');
+  o.push('<rect x="'+(R-6)+'" y="'+(y+7)+'" width="4" height="'+(bh-14)+'" rx="2" fill="'+cR+'"/>');
+  for(var j=0;j<bl.length;j++){var bw=m(bl[j],bFs,"700")*1.09;o.push(txt(R-17-bw/2, y+bTop+j*bLH, bl[j], bFs,"700",cR))}
+  o.push('<path d="M'+R+' '+cy+' H'+SP+'" stroke="'+cL+'" stroke-width="1.5"/>');
+  o.push('<circle cx="'+SP+'" cy="'+cy+'" r="3.2" fill="'+cR+'"/>');
+  var cFs=14.5,cPad=12,cTop=18,cLH=20,cBot=6,cyy=y+bh+6,cys=[];
+  (b.c||[]).forEach(function(c){
+   var cl=mindLines(mindClean(c),IR-IL-cPad*2,cFs,"400",2),ch=cTop+(cl.length-1)*cLH+cBot,k=cyy+ch/2;
+   var cwMax=0;for(var q0=0;q0<cl.length;q0++)cwMax=Math.max(cwMax,m(cl[q0],cFs,"400")*1.09);
+   var cwid=Math.min(IR-IL,Math.round(cwMax+cPad*2)),cx=IR-cwid;
+   o.push('<rect x="'+cx+'" y="'+cyy+'" width="'+cwid+'" height="'+ch+'" rx="9" fill="'+cB+'" stroke="#ddd3c0"/>');
+   for(var q=0;q<cl.length;q++){var cw=m(cl[q],cFs,"400")*1.09;o.push(txt(IR-cPad-cw/2, cyy+cTop+q*cLH, cl[q], cFs,"400",cT))}
+   o.push('<path d="M'+IR+' '+k+' H'+(IR+7)+'" stroke="'+cL+'" stroke-width="1.2"/>');
+   cys.push(k);cyy+=ch+5;
+  });
+  if(cys.length){o.push('<path d="M'+(IR+7)+' '+(y+bh)+' V'+cys[cys.length-1]+'" stroke="'+cL+'" stroke-width="1.2"/>');y=cyy+12}
+  else y=y+bh+12;
+  last=cy;
+ });
+ o.push('<path d="M'+SP+' '+spineTop+' V'+last+'" stroke="'+cL+'" stroke-width="2"/>');
+ var H=y+10;
+ return '<svg class="mindsvg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMin meet" role="img" aria-label="\u062e\u0631\u064a\u0637\u0629 \u0630\u0647\u0646\u064a\u0629">'+o.join("")+'</svg>';
+}
+function mindUsed(){var u={};return function(s){if(u[s])return false;u[s]=1;return true}}
+function lessonMind(x){
+ var cand=(x.body||[]).map(function(sec,i){
+  var txt=sec.h+" "+(sec.ps||[]).join(" ")+" "+(sec.ol||[]).join(" ")+" "+(sec.ul||[]).join(" "),terms=[];
+  (x.terms||[]).forEach(function(t){var n=String(t[0]||"");if(n.length>3&&n!==sec.h&&txt.indexOf(n)>=0&&terms.indexOf(n)<0)terms.push(n)});
+  if(!terms.length){
+   var items=(sec.ol||[]).concat(sec.ul||[]);
+   for(var q=0;q<items.length&&terms.length<2;q++){
+    var cl=mindClean(String(items[q]).split(/[.:\u061b\u060c]/)[0]);
+    if(cl.length>=10&&cl.length<=40&&terms.indexOf(cl)<0)terms.push(cl);
+   }
+  }
+  return {i:i,t:sec.h,terms:terms};
+ });
+ var order=cand.filter(function(c){return c.terms.length}).sort(function(a,b){return b.terms.length-a.terms.length});
+ var used={},picked=[];
+ order.forEach(function(c){
+  if(picked.length>=4)return;
+  var kids=[];
+  c.terms.forEach(function(n){if(kids.length<2&&!used[n]){used[n]=1;kids.push(n)}});
+  if(kids.length)picked.push({t:c.t,c:kids,i:c.i});
+ });
+ picked.sort(function(a,b){return a.i-b.i});
+ var br=picked.map(function(p){return {t:p.t,c:p.c}});
+ var errs=[],usedE={};
+ (x.err||[]).forEach(function(e){
+  if(errs.length>=2)return;
+  var cl=mindClean(String(e).split(/[.:\u061b]/)[0]);
+  if(cl.length>=12&&cl.length<=44&&!usedE[cl]){usedE[cl]=1;errs.push(cl)}
+ });
+ if(errs.length)br.push({t:"أخطاء شائعة يجب تجنبها",c:errs});
+ return {root:x.t,branches:br};
+}
+function levelMind(lvl){
+ var names=["","\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0623\u0648\u0644: \u0623\u0633\u0627\u0633\u064a\u0627\u062a \u0627\u0644\u062d\u0631\u0643\u0629","\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062b\u0627\u0646\u064a: \u0623\u0633\u0627\u0633\u064a\u0627\u062a \u0627\u0644\u0645\u064a\u0643\u0627\u0646\u064a\u0643\u0627","\u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062b\u0627\u0644\u062b: \u0627\u0644\u0645\u064a\u0643\u0627\u0646\u064a\u0643\u0627 \u0627\u0644\u062d\u064a\u0648\u064a\u0629 \u0627\u0644\u0631\u064a\u0627\u0636\u064a\u0629"];
+ var used=mindUsed();
+ var br=LESSONS.filter(function(x){return x.lvl===lvl}).map(function(x){
+  var kids=[];
+  (x.terms||[]).forEach(function(t){var n=String(t[0]||"");if(kids.length<1&&n.length>3&&used(n))kids.push(n)});
+  return {t:x.t,c:kids};
+ });
+ return {root:names[lvl],branches:br};
+}
+function mindCard(title,map,cap){
+ return '<div class="card mind"><h3>'+title+'</h3>'+mindSVG(map.root,map.branches)+(cap?'<div class="mindcap">'+cap+'</div>':'')+'</div>';
+}
 var PAGES={
 "":function(id,r){var p=prog();var n=Object.keys(p.done).length;
  r.innerHTML='<h2 class="page">الميكانيكا الحيوية الرياضية وتحليل الحركة</h2><div class="mut">مختبر الميكانيكا الحيوية وتحليل الحركة لكرة القدم</div><div class="card"><p>'+APP_INTRO.sub+'</p><ul class="ipl">'+APP_INTRO.pts.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><div class="row"><button class="s" id="hintro">ما هذا التطبيق؟</button><button class="s" id="hsearch">ابحث في المحتوى</button></div></div><div class="bar"><i style="width:'+(n/LESSONS.length*100)+'%"></i></div>'+'<div class="counter">الدروس المكتملة: <b>'+z(n)+'</b> من '+arNum(LESSONS.length)+'</div>'+'</div><div class="grid">'+SECTIONS.map(function(s){return '<a class="tile" style="--sc:'+(SICO[s[0]]||SICO.def)[0]+'" href="#/'+s[0]+'">'+(SICO[s[0]]||SICO.def)[1]+'<b>'+s[1]+'</b><span>'+s[2]+'</span></a>'}).join("")+'</div>'+REVIEWWARN;
  var hi=$("#hintro"),hs=$("#hsearch");if(hi)hi.onclick=function(){showIntro(true)};if(hs)hs.onclick=function(){location.hash="#/assistant"}},
-academy:function(id,r){var p=prog();var h='<h2>الأكاديمية التعليمية</h2>';[1,2,3].forEach(function(l){h+='<h3>المستوى '+["الأول: أساسيات الحركة","الثاني: أساسيات الميكانيكا","الثالث: الميكانيكا الحيوية الرياضية"][l-1]+'</h3>';LESSONS.filter(function(x){return x.lvl===l}).forEach(function(x){h+='<a class="tile" style="margin:6px 0;min-height:0" href="#/lesson/'+x.id+'"><b>'+x.t+'</b><span>'+(p.done[x.id]?'تم':'')+'</span></a>'})});r.innerHTML=h},
+academy:function(id,r){var p=prog();var h='<h2>الأكاديمية التعليمية</h2>';[1,2,3].forEach(function(l){h+='<h3>المستوى '+["الأول: أساسيات الحركة","الثاني: أساسيات الميكانيكا","الثالث: الميكانيكا الحيوية الرياضية"][l-1]+'</h3>';h+=mindCard('خريطة المستوى',levelMind(l),'خريطة تجمع دروس هذا المستوى ومصطلحاته الأساسية، وكل درس فيه خريطته التفصيلية.');LESSONS.filter(function(x){return x.lvl===l}).forEach(function(x){h+='<a class="tile" style="margin:6px 0;min-height:0" href="#/lesson/'+x.id+'"><b>'+x.t+'</b><span>'+(p.done[x.id]?'تم':'')+'</span></a>'})});r.innerHTML=h},
 lesson:function(id,r){var x=LESSONS.filter(function(l){return l.id===id})[0];if(!x){location.hash="#/academy";return}var p=prog();
- var h='<h2 class="page">'+x.t+'</h2><div class="ltr mut">'+'</div><div class="card">'+esc(x.sum)+'</div>'+REVIEWWARN;
+ var h='<h2 class="page">'+x.t+'</h2><div class="ltr mut">'+'</div>';
+ if(SIMP[x.id])h+='<div class="card simp"><h3>شرح مبسّط</h3>'+SIMP[x.id].map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+'</div>';
+ h+=mindCard('خريطة الدرس الذهنية',lessonMind(x),'كل فرع هنا مأخوذ من عناوين هذا الدرس ومصطلحاته، وتفصيله في الشرح العلمي بعده.');
+ h+='<div class="card">'+esc(x.sum)+'</div>'+REVIEWWARN;
  if(x.body){x.body.forEach(function(s){h+='<div class="card"><h3>'+esc(s.h)+'</h3>'+(s.ps||[]).map(function(t){return '<p>'+esc(t)+'</p>'}).join("")+(s.ol?'<ol>'+s.ol.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ol>':"")+(s.ul?'<ul>'+s.ul.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>':"")+'</div>'})}
  else{h+='<div class="card"><h3>الشرح العلمي</h3><ul>'+x.pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div>'}
  if(x.formula)h+='<div class="card"><h3>المعادلة</h3><div class="fm">'+esc(x.formula)+'</div></div>';
